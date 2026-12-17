@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Open in Obsidian</title>
+<style>
+body { font: 18px system-ui, sans-serif; text-align: center; padding: 20vh 24px 0; color: #222; background: #fff; }
+a { display: inline-block; padding: 16px 28px; border-radius: 12px; background: #6b3fd4; color: #fff; text-decoration: none; }
+</style>
+</head>
+<body>
+<p id="msg">This page opens a note in Obsidian. Use a link from your reminder email.</p>
+<a id="go" hidden>Open in Obsidian</a>
+<script>
+// The vault and note names sit after the #, which browsers never send to the web host.
+const q = new URLSearchParams(location.hash.slice(1));
+const vault = q.get('vault'), file = q.get('file');
+if (vault && file) {
+  // Only ever builds an "open this note" link, so the page can't be misused to run anything else.
+  const url = 'obsidian://open?vault=' + encodeURIComponent(vault) + '&file=' + encodeURIComponent(file);
+  document.getElementById('msg').textContent = file.split('/').pop();
+  const go = document.getElementById('go');
+  go.href = url;
+  go.hidden = false;
+  location.href = url; // some phone browsers need the tap instead
+}
+</script>
+</body>
+</html>
